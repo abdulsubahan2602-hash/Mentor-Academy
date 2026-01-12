@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services - MCS Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="icon" type="x-icon Image/png" href="./assets/mentor-logo.jpeg">
+
+    <style>
+      /* =========================================
+         1. CORE VARIABLES & RESET (Pen & Ink Theme Applied Globally)
+         ========================================= */
+      :root {
+        /* --- NEW COLOR THEME (Navy & Gold) --- */
+        --header-blue: #0b2447; /* Deep Navy */
+        --header-orange: #d5a021; /* Premium Gold */
+
+        --primary: #19376d; /* Lighter Navy for buttons/links */
+        --primary-dark: #061a35;
+        --secondary: #ecb365; /* Soft Gold */
+
+        --dark: #0f172a;
+        --text-body: #334155;
+        --light-bg: #f8fafc;
+        --white: #ffffff;
+
+        /* --- MAPPING OLD VARIABLES TO NEW THEME --- */
+        /* This ensures the inner content (Calculator, Cards) adopts the new colors */
+        --theme-yellow: var(--header-orange);
+        --theme-blue: var(--header-blue);
+        --theme-black: var(--dark);
+        --theme-white: var(--white);
+        --theme-gray: var(--light-bg);
+
+        --container: 1280px;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--light-bg);
+        color: var(--text-body);
+        line-height: 1.6;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--header-blue);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Main Content Padding for Fixed Header */
+      main {
+        flex: 1;
+        /* Header is approx 125px tall (80px main + 45px ticker) */
+        padding-top: 125px;
+        min-height: 400px;
+        display: block;
+      }
+
+      /* =========================================
+         2. HEADER STYLES (From Provided Code)
+         ========================================= */
+      .site-header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: transparent;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Main Blue Header */
+      .main-header {
+        background-color: var(--header-blue);
+        height: 80px;
+        position: relative;
+        display: flex;
+        order: 1;
+        z-index: 2;
+        border-bottom: 1px solid rgba(213, 160, 33, 0.3); /* Gold border */
+      }
+
+      .main-header-inner {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        display: flex;
+        height: 100%;
+        padding: 0 24px 0 0;
+        justify-content: space-between;
+      }
+
+      /* --- SCROLLING TICKER BAR --- */
+      .info-ticker {
+        background-color: var(--header-orange);
+        color: var(--dark);
+        font-size: 14px;
+        padding: 10px 0;
+        font-weight: 700;
+        overflow: hidden;
+        white-space: nowrap;
+        order: 2;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .ticker-track {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: tickerScroll 25s linear infinite;
+      }
+
+      .info-ticker:hover .ticker-track {
+        animation-play-state: paused;
+      }
+
+      .ticker-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ticker-item i {
+        font-size: 14px;
+        opacity: 0.9;
+        color: var(--header-blue);
+      }
+
+      .ticker-socials {
+        display: flex;
+        gap: 15px;
+        margin-left: 20px;
+        padding-left: 20px;
+        border-left: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .ticker-socials a {
+        color: var(--header-blue);
+      }
+
+      .ticker-socials a:hover {
+        opacity: 0.7;
+      }
+
+      @keyframes tickerScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Logo Area */
+      .logo-wrapper {
+        background: white;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding-right: 60px;
+        padding-left: 0;
+        position: relative;
+        z-index: 2;
+        clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        width: 350px;
+        padding-left: 24px;
+      }
+
+      .logo {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        height: 65px;
+        width: auto;
+        display: block;
+        border-radius: 12px;
+        padding-left: 0;
+        object-fit: contain;
+      }
+
+      .logo-text-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .logo-main {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        color: var(--header-blue);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: 0.5px;
+      }
+
+      .logo-sub {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-top: 2px;
+      }
+
+      /* Navigation */
+      .nav-wrapper {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 30px;
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        height: 100%;
+      }
+
+      .nav-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 0 18px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.3s;
+      }
+
+      .nav-link i {
+        font-size: 12px;
+        color: var(--header-orange);
+        opacity: 1;
+      }
+
+      .nav-link:hover {
+        color: var(--header-orange);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Dropdown */
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 240px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-top: 3px solid var(--header-orange);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .nav-item:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-item {
+        display: block;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #f1f5f9;
+        transition: 0.2s;
+      }
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+      .dropdown-item:hover {
+        background-color: #fffcf0;
+        color: var(--header-orange);
+        padding-left: 25px;
+      }
+
+      .hamburger {
+        display: none;
+        color: var(--header-orange);
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 20px;
+      }
+
+      /* =========================================
+         3. FOOTER STYLES (From Provided Code)
+         ========================================= */
+      .main-footer {
+        position: relative;
+        background-color: var(--header-blue);
+        color: #e3f2fd;
+        overflow: hidden;
+        margin-top: auto;
+      }
+
+      .footer-top-strip {
+        height: 6px;
+        background: var(--header-orange);
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      .main-footer .container {
+        padding-top: 80px;
+        padding-bottom: 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        text-decoration: none;
+      }
+
+      .footer-logo-img {
+        height: 60px;
+        width: auto;
+        border-radius: 12px;
+        display: block;
+      }
+
+      .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .footer-main-text {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 24px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .footer-sub-text {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        color: var(--header-orange);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 25px;
+        color: white;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 15px;
+      }
+      .f-social-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: white;
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .f-social-icon:hover {
+        background: var(--header-orange);
+        color: var(--header-blue);
+        border-color: var(--header-orange);
+        transform: translateY(-3px);
+      }
+
+      .footer-heading {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .footer-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--header-orange);
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+      .footer-links a {
+        color: #e3f2fd;
+        font-size: 15px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-links a:hover {
+        color: var(--header-orange);
+        padding-left: 5px;
+      }
+      .footer-links a::before {
+        content: "\f105";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 12px;
+        color: var(--header-orange);
+      }
+
+      .contact-list li {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+      .contact-list i {
+        color: var(--header-orange);
+        font-size: 18px;
+        margin-top: 4px;
+      }
+      .contact-list span {
+        font-size: 15px;
+        color: #e3f2fd;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+        text-align: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* =========================================
+         4. PAGE CONTENT STYLES (Adapted)
+         ========================================= */
+
+      /* Trending Hero Styles - Adapted */
+      .hero-trending {
+        position: relative;
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: var(--header-blue);
+        color: white;
+        /* Remove padding-top here as MAIN handles it */
+        padding-top: 40px;
+      }
+
+      .hero-trend-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+
+      .mesh-gradient-1 {
+        position: absolute;
+        top: -20%;
+        left: -10%;
+        width: 50%;
+        height: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(213, 160, 33, 0.4) 0%,
+          transparent 70%
+        );
+        filter: blur(80px);
+        animation: floatMesh 10s infinite alternate ease-in-out;
+      }
+
+      .mesh-gradient-2 {
+        position: absolute;
+        bottom: -10%;
+        right: -10%;
+        width: 60%;
+        height: 60%;
+        background: radial-gradient(
+          circle,
+          rgba(11, 36, 71, 0.6) 0%,
+          transparent 70%
+        );
+        filter: blur(80px);
+        animation: floatMesh 12s infinite alternate-reverse ease-in-out;
+      }
+
+      @keyframes floatMesh {
+        0% {
+          transform: translate(0, 0);
+        }
+        100% {
+          transform: translate(30px, 30px);
+        }
+      }
+
+      .hero-trend-container {
+        position: relative;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        width: 100%;
+      }
+
+      .trend-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(10px);
+        color: var(--header-orange);
+      }
+
+      .pulse-dot {
+        width: 8px;
+        height: 8px;
+        background: #4ade80;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #4ade80;
+        animation: pulse 2s infinite;
+      }
+
+      .trend-title {
+        font-size: 4.5rem;
+        line-height: 1.1;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        letter-spacing: -1px;
+        color: white;
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #fff 30%,
+          var(--header-orange) 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .trend-subtitle {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 3rem;
+        max-width: 550px;
+        line-height: 1.6;
+      }
+
+      .trend-actions {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+      }
+
+      .btn-trend-primary {
+        background: var(--header-orange);
+        color: var(--header-blue);
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-trend-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(213, 160, 33, 0.3);
+      }
+
+      .btn-trend-secondary {
+        background: transparent;
+        color: white;
+        padding: 1rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .btn-trend-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--header-orange);
+        color: var(--header-orange);
+      }
+
+      .trend-stats-row {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem 2rem;
+        border-radius: 16px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        width: fit-content;
+      }
+
+      .trend-stat {
+        display: flex;
+        flex-direction: column;
+      }
+      .ts-num {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--header-orange);
+      }
+      .ts-label {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .trend-stat-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Hero Visual - Glass Stack */
+      .hero-trend-visual {
+        position: relative;
+        height: 600px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .glass-card {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        transition: transform 0.5s ease;
+      }
+
+      .gc-1 {
+        top: 20%;
+        right: 10%;
+        width: 220px;
+        z-index: 2;
+        animation: floatCard 6s infinite ease-in-out;
+      }
+      .gc-2 {
+        bottom: 20%;
+        left: 10%;
+        width: 280px;
+        z-index: 3;
+        animation: floatCard 8s infinite ease-in-out 1s;
+      }
+      .gc-3 {
+        bottom: 30%;
+        right: 0;
+        width: 180px;
+        z-index: 1;
+        animation: floatCard 7s infinite ease-in-out 0.5s;
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .gc-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #d5a021, #f59e0b);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #0b2447;
+      }
+
+      .gc-content h5 {
+        color: white;
+        margin-bottom: 0.3rem;
+        font-size: 1.1rem;
+      }
+      .gc-content p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      .gc-profile {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .gc-profile img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+      .gc-profile h6 {
+        color: white;
+        margin: 0;
+        font-size: 1rem;
+      }
+      .gc-profile span {
+        color: #4ade80;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .gc-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 80px;
+        margin-bottom: 1rem;
+      }
+      .chart-bar {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        height: 100%;
+        position: relative;
+      }
+      .cb-fill {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: #d5a021;
+        border-radius: 4px;
+      }
+      .gc-3 p {
+        color: white;
+        text-align: center;
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      /* Services Grid */
+      .services-grid-section {
+        padding: 4rem 5%;
+        background: var(--light-bg);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+      .section-header h2 {
+        font-size: 3rem;
+        color: var(--header-blue);
+        position: relative;
+        display: inline-block;
+      }
+      .section-header h2::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: var(--header-orange);
+        margin: 1rem auto 0;
+      }
+      .section-header p {
+        max-width: 700px;
+        margin: 1rem auto 0;
+        line-height: 1.6;
+        color: var(--text-body);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .service-card {
+        background: var(--white);
+        padding: 3rem 2rem;
+        border-radius: 8px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-bottom: 4px solid transparent;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border-bottom-color: var(--header-orange);
+      }
+
+      .service-icon {
+        font-size: 3.5rem;
+        color: var(--header-blue);
+        margin-bottom: 1.5rem;
+        transition: color 0.3s;
+      }
+      .service-card:hover .service-icon {
+        color: var(--header-orange);
+      }
+      .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--header-blue);
+      }
+      .service-card p {
+        color: var(--text-body);
+        line-height: 1.6;
+        font-size: 1rem;
+      }
+
+      /* Map Section */
+      .map-section {
+        padding: 4rem 5%;
+        background: var(--header-blue);
+        color: white;
+        text-align: center;
+      }
+      .map-container {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+        height: 500px;
+        background: url("https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg")
+          no-repeat center center;
+        background-size: contain;
+        filter: invert(1) opacity(0.2);
+      }
+
+      /* Process Timeline */
+      .process-section {
+        padding: 4rem 5%;
+        background: var(--white);
+        overflow: hidden;
+      }
+      .process-container {
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        overflow-x: auto;
+        padding: 2rem 0;
+        scroll-behavior: smooth;
+      }
+      .process-container::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          var(--light-bg) 0%,
+          var(--header-blue) 50%,
+          var(--light-bg) 100%
+        );
+        transform: translateY(-50%);
+        z-index: 0;
+      }
+
+      .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        flex-shrink: 0;
+        width: 280px;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+
+      .step-content {
+        background: linear-gradient(
+          135deg,
+          var(--header-blue) 0%,
+          #061a35 100%
+        );
+        color: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        width: 100%;
+        position: relative;
+        margin: 0;
+        box-shadow: 0 8px 24px rgba(11, 36, 71, 0.15);
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .process-step:hover .step-content {
+        transform: translateY(-12px) scale(1.05);
+        box-shadow: 0 16px 40px rgba(11, 36, 71, 0.25);
+        border-color: rgba(213, 160, 33, 0.5);
+      }
+
+      .step-number {
+        position: absolute;
+        top: -35px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          135deg,
+          var(--header-orange) 0%,
+          #fbbf24 100%
+        );
+        color: var(--header-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.4rem;
+        border: 4px solid var(--white);
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(213, 160, 33, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .step-content h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        color: var(--header-orange);
+        font-weight: 700;
+        text-align: center;
+      }
+      .step-content p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: center;
+        opacity: 0.9;
+        color: white;
+      }
+
+      /* Calculator Section */
+      .calculator-section {
+        padding: 4rem 5%;
+        background: #fffcf0;
+      }
+      .calc-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .calc-inputs label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: var(--header-blue);
+      }
+      .calc-inputs select,
+      .calc-inputs input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 1.5rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+      .calc-result {
+        background: var(--header-blue);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .calc-score {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--header-orange);
+      }
+      .btn-black {
+        background: var(--dark);
+        color: var(--white);
+        padding: 1rem 2.5rem;
+        border: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .btn-black:hover {
+        background: var(--header-orange);
+        color: var(--header-blue);
+      }
+
+      /* Test Prep */
+      .test-prep-section {
+        padding: 4rem 0;
+        background: var(--header-blue);
+        color: var(--white);
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .test-prep-section .section-header h2 {
+        color: white;
+      }
+      .marquee-container {
+        display: flex;
+        overflow: hidden;
+        width: 100%;
+        max-width: 100vw;
+        position: relative;
+        margin-top: 2rem;
+      }
+      .marquee-track {
+        display: flex;
+        gap: 2rem;
+        animation: scroll 25s linear infinite;
+        width: max-content;
+        padding: 2rem 0;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .test-card {
+        min-width: 280px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 3rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+      .test-card:hover {
+        background: var(--header-orange);
+        transform: translateY(-5px) scale(1.05);
+        border-color: var(--header-orange);
+      }
+      .test-card h3 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--header-orange);
+        font-weight: 800;
+      }
+      .test-card:hover h3 {
+        color: var(--header-blue);
+      }
+      .test-card p {
+        font-size: 1.1rem;
+        opacity: 0.8;
+      }
+      .test-card:hover p {
+        color: var(--header-blue);
+      }
+
+      /* Counselor Section */
+      .counselor-section {
+        padding: 4rem 5%;
+        background: var(--light-bg);
+      }
+      .counselor-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .counselor-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+      .counselor-card:hover {
+        transform: translateY(-10px);
+      }
+      .counselor-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+      .counselor-info {
+        padding: 1.5rem;
+      }
+      .counselor-info h4 {
+        font-size: 1.2rem;
+        margin-bottom: 0.2rem;
+        color: var(--header-blue);
+      }
+      .counselor-info span {
+        color: var(--header-orange);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      /* Why Choose */
+      .why-choose-section {
+        padding: 4rem 5%;
+        background: var(--white);
+        text-align: center;
+      }
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .benefit-card {
+        background: #fdfdfd;
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        transition: all 0.3s;
+      }
+      .benefit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border-color: var(--header-orange);
+      }
+      .benefit-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--header-blue);
+        color: var(--header-orange);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin: 0 auto 1.5rem;
+        transition: all 0.3s;
+      }
+      .benefit-card:hover .benefit-icon {
+        background: var(--header-orange);
+        color: var(--header-blue);
+      }
+      .benefit-card h4 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--header-blue);
+      }
+
+      /* Explore */
+      .explore-section {
+        padding: 4rem 5%;
+        background: var(--light-bg);
+      }
+      .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .explore-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 300px;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: flex-end;
+        padding: 2rem;
+        transition: transform 0.3s ease;
+      }
+      .explore-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(11, 36, 71, 0.4);
+        z-index: 1;
+        transition: background 0.3s;
+      }
+      .explore-card:hover::before {
+        background: rgba(11, 36, 71, 0.2);
+      }
+      .explore-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        transition: transform 0.5s;
+      }
+      .explore-card:hover .explore-img {
+        transform: scale(1.1);
+      }
+      .explore-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .explore-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        color: white;
+        font-weight: 700;
+      }
+      .explore-content span {
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--header-orange);
+      }
+
+      /* Stories */
+      .stories-section {
+        padding: 4rem 5%;
+        background: var(--white);
+      }
+      .story-scroller {
+        display: flex;
+        overflow-x: auto;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        scroll-behavior: smooth;
+      }
+      .story-card {
+        min-width: 300px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .story-quote {
+        font-style: italic;
+        color: var(--text-body);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+      .story-author img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+      }
+
+      /* FAQ */
+      .faq-section {
+        padding: 4rem 5%;
+        background: var(--light-bg);
+      }
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .accordion-item {
+        background: var(--white);
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+      }
+      .accordion-header {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        background: #fff;
+        transition: background 0.3s;
+      }
+      .accordion-header h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--header-blue);
+      }
+      .accordion-icon {
+        color: var(--header-orange);
+        transition: transform 0.3s;
+      }
+      .accordion-item.active .accordion-icon {
+        transform: rotate(180deg);
+      }
+      .accordion-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0 1.5rem;
+      }
+      .accordion-item.active .accordion-body {
+        padding: 1.5rem;
+        padding-top: 0;
+        border-top: 1px solid #f0f0f0;
+      }
+
+      /* Resources */
+      .resource-section {
+        padding: 4rem 5%;
+        background: var(--header-blue);
+        color: white;
+      }
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .resource-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 2rem;
+        border-radius: 12px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .resource-card:hover {
+        background: var(--header-orange);
+        color: var(--header-blue);
+        transform: translateY(-5px);
+      }
+      .resource-card:hover h4 {
+        color: var(--header-blue);
+      }
+      .resource-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .resource-card h4 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        color: var(--header-orange);
+      }
+
+      /* CTA */
+      .cta-section {
+        background: var(--header-orange);
+        color: var(--header-blue);
+        text-align: center;
+        padding: 4rem 5%;
+      }
+      .cta-section h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        font-weight: 900;
+        color: var(--header-blue);
+      }
+      .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(5px);
+      }
+      .modal-overlay.active {
+        display: flex;
+        animation: fadeIn 0.3s;
+      }
+      .modal-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        width: 90%;
+        max-width: 500px;
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      .modal-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+      .booking-form .form-group {
+        margin-bottom: 1rem;
+      }
+      .booking-form input,
+      .booking-form select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+      .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: var(--header-blue);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .btn-submit:hover {
+        background: var(--header-orange);
+        color: var(--header-blue);
+      }
+
+      /* --- MEDIA QUERIES FOR LAYOUT --- */
+      /* Tablet */
+      @media (max-width: 992px) {
+        .logo-wrapper {
+          width: 250px;
+          padding-right: 40px;
+        }
+        .nav-wrapper {
+          display: none;
+        } /* Hide Desktop Nav */
+        .hamburger {
+          display: block;
+        } /* Show Hamburger */
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+
+        .hero-trend-container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-trend-visual {
+          height: 400px;
+          margin-top: 3rem;
+        }
+        .trend-actions {
+          justify-content: center;
+        }
+        .trend-stats-row {
+          margin: 0 auto;
+        }
+
+        .services-grid,
+        .benefit-grid,
+        .counselor-grid,
+        .explore-grid,
+        .resource-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .calc-wrapper {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 600px) {
+        .main-header {
+          height: 60px;
+          background: var(--white);
+        }
+        .main-header-inner {
+          padding: 0 15px 0 0;
+        }
+        .logo-wrapper {
+          width: 100%;
+          clip-path: none;
+          background: transparent;
+          padding-right: 0;
+          padding-left: 15px;
+        }
+        .logo-img {
+          height: 45px;
+        }
+        .logo-main {
+          font-size: 20px;
+        }
+        .logo-sub {
+          font-size: 11px;
+        }
+        .hamburger {
+          color: var(--header-blue);
+        }
+
+        /* Footer Mobile */
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .footer-col:nth-child(4) {
+          display: none;
+        } /* Hide 4th col */
+        .footer-col {
+          text-align: center;
+          align-items: center;
+        }
+        .footer-logo-container {
+          justify-content: center;
+        }
+        .footer-heading::after {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .footer-socials,
+        .footer-links a {
+          justify-content: center;
+        }
+
+        /* Main Content Mobile */
+        main {
+          padding-top: 110px;
+        } /* Adjust for mobile header height */
+
+        .trend-title {
+          font-size: 2.5rem;
+        }
+        .trend-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+        .btn-trend-primary,
+        .btn-trend-secondary {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero-trend-visual {
+          display: none;
+        } /* Hide fancy glass stack on mobile */
+
+        .services-grid,
+        .benefit-grid,
+        .counselor-grid,
+        .explore-grid,
+        .resource-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .process-step {
+          width: 220px;
+        } /* Horizontal scroll fix */
+      }
+
+      /* Mobile Menu Styles */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: white;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transform: translateY(-100%);
+        transition: 0.5s ease-in-out;
+        overflow-y: auto;
+      }
+      .mobile-menu.active {
+        transform: translateY(0);
+      }
+      .m-link {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark);
+        cursor: pointer;
+        display: block;
+        text-decoration: none;
+      }
+      .close-menu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 30px;
+        cursor: pointer;
+        color: var(--header-blue);
+      }
+
+      .m-dropdown-wrapper {
+        text-align: center;
+        width: 100%;
+        max-width: 300px;
+      }
+      .m-dropdown-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+      }
+      .m-dropdown-trigger i {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+      }
+      .m-dropdown-trigger.active i {
+        transform: rotate(180deg);
+        color: var(--header-orange);
+      }
+      .m-dropdown-list {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 15px;
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        width: 100%;
+        border: 1px solid #eee;
+        animation: fadeIn 0.3s ease;
+      }
+      .m-dropdown-list.show {
+        display: flex;
+      }
+      .m-sub-link {
+        font-size: 16px;
+        color: var(--text-body);
+        font-weight: 500;
+        transition: 0.3s;
+        text-decoration: none;
+        display: block;
+      }
+      .m-sub-link:hover,
+      .m-sub-link:active {
+        color: var(--header-orange);
+        transform: translateX(5px);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="main-header">
+        <div class="main-header-inner">
+          <div class="logo-wrapper">
+            <a href="#" class="logo">
+              <img src="assets\mentor-logo.jpeg" alt="Logo" class="logo-img" />
+              <div class="logo-text-group">
+                <span class="logo-main">MENTOR</span>
+                <span class="logo-sub">ACADEMY</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="nav-wrapper">
+            <ul class="nav-menu">
+              <li class="nav-item">
+                <a href="index.html" class="nav-link">Home</a>
+              </li>
+              <li class="nav-item">
+                <a href="about.html" class="nav-link">About</a>
+              </li>
+              <li class="nav-item">
+                <a href="services.html" class="nav-link">Services</a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link"
+                  >Countries <i class="fa-solid fa-angle-down"></i
+                ></a>
+                <div class="dropdown-menu">
+                  <a href="malaysia.html" class="dropdown-item">Study in Malaysia</a>
+                  <a href="singapore.html" class="dropdown-item">Study in Singapore</a>
+                  <a href="UK.html" class="dropdown-item">Study in UK</a>
+                  <a href="europe.html" class="dropdown-item">Study in Europe</a>
+                </div>
+              </li>
+              <li class="nav-item"><a href="blogs.html" class="nav-link">Blogs</a></li>
+              <li class="nav-item">
+                <a href="contact.html" class="nav-link">Contact Us</a>
+              </li>
+            </ul>
+          </div>
+
+          <button class="hamburger" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="info-ticker">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i
+              ><span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i
+              ><span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i
+              ><span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i
+              ><span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i
+              ><span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i
+              ><span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="ticker-group">
+            <div class="ticker-item">
+              <i class="fa-solid fa-phone"></i
+              ><span>Call: +91 98765 43210</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-mobile-screen"></i
+              ><span>Mobile: +91 99887 76655</span>
+            </div>
+            <div class="ticker-item">
+              <i class="fa-solid fa-envelope"></i
+              ><span>Email: info@mentoracademy.edu</span>
+            </div>
+            <div class="ticker-socials">
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="close-menu" id="closeBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+      <a href="index.html" class="m-link">Home</a>
+      <a href="about.html" class="m-link">About</a>
+      <a href="services.html" class="m-link">Services</a>
+
+      <div class="m-dropdown-wrapper">
+        <div class="m-link m-dropdown-trigger" id="mDropdownTrigger">
+          Countries <i class="fa-solid fa-angle-down"></i>
+        </div>
+        <div class="m-dropdown-list" id="mDropdownList">
+          <a href="malaysia.html" class="m-sub-link">Study in Malaysia</a>
+          <a href="singapore.html" class="m-sub-link">Study in Singapore</a>
+          <a href="UK.html" class="m-sub-link">Study in UK</a>
+          <a href="europe.html" class="m-sub-link">Study in Europe</a>
+        </div>
+      </div>
+
+      <a href="blogs.html" class="m-link">Blogs</a>
+      <a href="contact.html" class="m-link">Contact Us</a>
+    </div>
+    <main>
+      <header class="hero-trending">
+        <div class="hero-trend-bg">
+          <div class="mesh-gradient-1"></div>
+          <div class="mesh-gradient-2"></div>
+        </div>
+
+        <div class="container hero-trend-container">
+          <div class="hero-trend-content reveal">
+            <div class="trend-badge">
+              <span class="pulse-dot"></span> 2025 Admissions Open
+            </div>
+            <h1 class="trend-title">
+              Future-Ready <br />
+              <span class="gradient-text">Education</span>
+            </h1>
+            <p class="trend-subtitle">
+              Navigate the complex world of global admissions with data-driven
+              insights and personalized mentorship.
+            </p>
+
+            <div class="trend-actions">
+              <button class="btn-trend-primary">
+                Get Started <i class="fas fa-arrow-right"></i>
+              </button>
+              <button class="btn-trend-secondary">
+                <i class="fas fa-play-circle"></i> Watch Success Stories
+              </button>
+            </div>
+
+            <div class="trend-stats-row">
+              <div class="trend-stat">
+                <span class="ts-num" data-val="98">98%</span>
+                <span class="ts-label">Visa Success</span>
+              </div>
+              <div class="trend-stat-divider"></div>
+              <div class="trend-stat">
+                <span class="ts-num" data-val="15">12+</span>
+                <span class="ts-label">Years Exp.</span>
+              </div>
+              <div class="trend-stat-divider"></div>
+              <div class="trend-stat">
+                <span class="ts-num" data-val="450">450+</span>
+                <span class="ts-label">Uni Partners</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-trend-visual reveal">
+            <div class="glass-card gc-1">
+              <div class="gc-icon"><i class="fas fa-plane-departure"></i></div>
+              <div class="gc-content">
+                <h5>Study Abroad</h5>
+                <p>USA, UK, Canada, Aus</p>
+              </div>
+            </div>
+
+            <div class="glass-card gc-2">
+              <div class="gc-profile">
+                <img
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100"
+                  alt="Student"
+                />
+                <div>
+                  <h6>Sarah J.</h6>
+                  <span>Accepted at Oxford</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card gc-3">
+              <div class="gc-chart">
+                <div class="chart-bar">
+                  <div class="cb-fill" style="height: 40%"></div>
+                </div>
+                <div class="chart-bar">
+                  <div class="cb-fill" style="height: 70%"></div>
+                </div>
+                <div class="chart-bar">
+                  <div class="cb-fill" style="height: 100%"></div>
+                </div>
+              </div>
+              <p>Career Growth</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="services-grid-section" id="services">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>What We Offer</h2>
+          </div>
+          <div class="services-grid">
+            <div class="service-card reveal">
+              <i class="fas fa-user-graduate service-icon"></i>
+              <h3>Career Counseling</h3>
+              <p>
+                Expert advice to help you choose the right course and university
+                based on your profile and aspirations.
+              </p>
+            </div>
+            <div class="service-card reveal">
+              <i class="fas fa-university service-icon"></i>
+              <h3>University Selection</h3>
+              <p>
+                We shortlist top-tier universities that match your academic
+                background and future goals.
+              </p>
+            </div>
+            <div class="service-card reveal">
+              <i class="fas fa-file-alt service-icon"></i>
+              <h3>Application Support</h3>
+              <p>
+                End-to-end assistance with SOPs, LORs, and filling out complex
+                application forms error-free.
+              </p>
+            </div>
+            <div class="service-card reveal">
+              <i class="fas fa-money-check-alt service-icon"></i>
+              <h3>Scholarship Guidance</h3>
+              <p>
+                We help you identify and apply for merit-based scholarships to
+                reduce your financial burden.
+              </p>
+            </div>
+            <div class="service-card reveal">
+              <i class="fas fa-passport service-icon"></i>
+              <h3>Visa Facilitation</h3>
+              <p>
+                98% Visa Success Rate. We conduct mock interviews and help
+                organize your financial documents.
+              </p>
+            </div>
+            <div class="service-card reveal">
+              <i class="fas fa-plane-arrival service-icon"></i>
+              <h3>Post-Arrival Support</h3>
+              <p>
+                From finding accommodation to airport pickups, we ensure you
+                settle in smoothly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2 style="color: white">Our Global Presence</h2>
+            <p style="color: rgba(255, 255, 255, 0.7)">
+              Connecting you to top universities across 5 continents.
+            </p>
+          </div>
+          <div class="map-container">
+            <div
+              style="
+                position: absolute;
+                top: 30%;
+                left: 20%;
+                width: 10px;
+                height: 10px;
+                background: var(--header-orange);
+                border-radius: 50%;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                top: 25%;
+                left: 48%;
+                width: 10px;
+                height: 10px;
+                background: var(--header-orange);
+                border-radius: 50%;
+              "
+            ></div>
+            <div
+              style="
+                position: absolute;
+                top: 35%;
+                left: 75%;
+                width: 10px;
+                height: 10px;
+                background: var(--header-orange);
+                border-radius: 50%;
+              "
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section">
+        <div class="section-header reveal">
+          <h2>Your Journey Abroad</h2>
+        </div>
+        <div class="process-container">
+          <div class="process-step reveal">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Profile Evaluation</h4>
+              <p>
+                We analyze your academic record and career goals to map out the
+                best path for you.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>University Shortlisting</h4>
+              <p>
+                Selecting the right mix of ambitious, moderate, and safe
+                universities.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Application & Docs</h4>
+              <p>
+                Preparing SOPs, LORs, and submitting applications before
+                deadlines.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Visa & Departure</h4>
+              <p>
+                Visa interview prep, financial documentation, and pre-departure
+                briefing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2>Eligibility Checker</h2>
+            <p style="color: var(--text-body)">
+              Get a quick estimate of your admission chances.
+            </p>
+          </div>
+          <div class="calc-wrapper">
+            <div class="calc-inputs">
+              <label>Target Country</label>
+              <select id="calcCountry">
+                <option value="10">USA</option>
+                <option value="8">UK</option>
+                <option value="9">Canada</option>
+              </select>
+              <label>GPA / Percentage</label>
+              <input
+                type="range"
+                id="calcGPA"
+                min="0"
+                max="100"
+                value="70"
+                oninput="document.getElementById('gpaVal').innerText = this.value + '%'"
+              />
+              <span
+                id="gpaVal"
+                style="font-weight: bold; color: var(--header-blue)"
+                >70%</span
+              >
+              <div style="height: 10px"></div>
+
+              <label>Budget (Per Year)</label>
+              <select id="calcBudget">
+                <option value="5">$10k - $20k</option>
+                <option value="10">$20k - $40k</option>
+                <option value="15">$40k+</option>
+              </select>
+            </div>
+            <div class="calc-result">
+              <h3>Your Admission Chance</h3>
+              <div class="calc-score" id="admissionScore">--</div>
+              <p style="color: rgba(255, 255, 255, 0.8)">
+                Based on your inputs
+              </p>
+              <button
+                class="btn-black"
+                style="
+                  background: white;
+                  color: var(--header-blue);
+                  margin-top: 1rem;
+                "
+                onclick="calculateChance()"
+              >
+                Calculate Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="test-prep-section">
+        <div class="test-prep-header-container">
+          <div class="section-header reveal">
+            <h2>Ace Your Exams</h2>
+            <p style="color: rgba(255, 255, 255, 0.7)">
+              Comprehensive preparation modules designed for top scores.
+            </p>
+          </div>
+        </div>
+
+        <div class="marquee-container">
+          <div class="marquee-track">
+            <div class="test-card">
+              <h3>IELTS</h3>
+              <p>English Proficiency</p>
+            </div>
+            <div class="test-card">
+              <h3>TOEFL</h3>
+              <p>English Proficiency</p>
+            </div>
+            <div class="test-card">
+              <h3>GRE</h3>
+              <p>Grad School Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>GMAT</h3>
+              <p>MBA Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>SAT</h3>
+              <p>Undergrad Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>PTE</h3>
+              <p>English Proficiency</p>
+            </div>
+            <div class="test-card">
+              <h3>IELTS</h3>
+              <p>English Proficiency</p>
+            </div>
+            <div class="test-card">
+              <h3>TOEFL</h3>
+              <p>English Proficiency</p>
+            </div>
+            <div class="test-card">
+              <h3>GRE</h3>
+              <p>Grad School Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>GMAT</h3>
+              <p>MBA Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>SAT</h3>
+              <p>Undergrad Entry</p>
+            </div>
+            <div class="test-card">
+              <h3>PTE</h3>
+              <p>English Proficiency</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="counselor-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2>Meet Your Mentors</h2>
+            <p style="color: var(--text-body)">
+              Guided by experts who have been in your shoes.
+            </p>
+          </div>
+          <div class="counselor-grid">
+            <div class="counselor-card">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600"
+                class="counselor-img"
+                alt="Counselor"
+              />
+              <div class="counselor-info">
+                <h4>Dr. Anjali Rao</h4>
+                <span>Senior Strategist</span>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #666">
+                  PhD from Cambridge, specialized in UK admissions.
+                </p>
+              </div>
+            </div>
+            <div class="counselor-card">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600"
+                class="counselor-img"
+                alt="Counselor"
+              />
+              <div class="counselor-info">
+                <h4>Rajesh Kumar</h4>
+                <span>USA Specialist</span>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #666">
+                  Ex-Admissions Officer from a Top 50 US Uni.
+                </p>
+              </div>
+            </div>
+            <div class="counselor-card">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600"
+                class="counselor-img"
+                alt="Counselor"
+              />
+              <div class="counselor-info">
+                <h4>Sarah Jenkins</h4>
+                <span>Visa Expert</span>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #666">
+                  10 years experience in visa counseling & mocks.
+                </p>
+              </div>
+            </div>
+            <div class="counselor-card">
+              <img
+                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600"
+                class="counselor-img"
+                alt="Counselor"
+              />
+              <div class="counselor-info">
+                <h4>Michael Chen</h4>
+                <span>Test Prep Lead</span>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #666">
+                  Scored 335 in GRE, mentors for top scores.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="why-choose-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>Why Choose Our Services?</h2>
+            <p>
+              We provide comprehensive support that goes beyond just university
+              admissions.
+            </p>
+          </div>
+          <div class="benefit-grid">
+            <div class="benefit-card reveal">
+              <div class="benefit-icon"><i class="fas fa-user-tie"></i></div>
+              <h4>Expert Counselors</h4>
+              <p>
+                Our team consists of alumni from top global universities who
+                understand the process inside out.
+              </p>
+            </div>
+            <div class="benefit-card reveal">
+              <div class="benefit-icon">
+                <i class="fas fa-globe-americas"></i>
+              </div>
+              <h4>Global Network</h4>
+              <p>
+                Partnerships with 450+ universities across USA, UK, Canada,
+                Australia, and Europe.
+              </p>
+            </div>
+            <div class="benefit-card reveal">
+              <div class="benefit-icon">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <h4>Personalized Support</h4>
+              <p>
+                We tailor every aspect of your application to highlight your
+                unique strengths and story.
+              </p>
+            </div>
+            <div class="benefit-card reveal">
+              <div class="benefit-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h4>End-to-End Assistance</h4>
+              <p>
+                From the first consultation to your first day on campus, we are
+                with you every step of the way.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explore-section">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2>Explore More</h2>
+            <p>Discover more about our academy and what we stand for.</p>
+          </div>
+          <div class="explore-grid">
+            <a href="index.html" class="explore-card reveal">
+              <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070"
+                class="explore-img"
+                alt="Home"
+              />
+              <div class="explore-content">
+                <h3>Home</h3>
+                <span>Go Back Home <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+            <a href="about.html" class="explore-card reveal">
+              <img
+                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070"
+                class="explore-img"
+                alt="About Us"
+              />
+              <div class="explore-content">
+                <h3>About Us</h3>
+                <span>Our Story <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+            <a href="contact.html" class="explore-card reveal">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070"
+                class="explore-img"
+                alt="Contact"
+              />
+              <div class="explore-content">
+                <h3>Contact Us</h3>
+                <span>Get in Touch <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="stories-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2>Student Success Stories</h2>
+          </div>
+          <div class="story-scroller">
+            <div class="story-card">
+              <p class="story-quote">
+                "I never thought I could get a scholarship with my average GPA.
+                The team helped me frame my SOP perfectly!"
+              </p>
+              <div class="story-author">
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="Student"
+                />
+                <div>
+                  <h5 style="margin: 0; font-size: 1rem">Priya S.</h5>
+                  <span style="font-size: 0.85rem; color: #666"
+                    >MS in CS, ASU</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="story-card">
+              <p class="story-quote">
+                "The visa interview mocks were a game changer. I went in
+                confidently and got approved in 2 minutes."
+              </p>
+              <div class="story-author">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="Student"
+                />
+                <div>
+                  <h5 style="margin: 0; font-size: 1rem">Rahul V.</h5>
+                  <span style="font-size: 0.85rem; color: #666"
+                    >MBA, Canada</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="story-card">
+              <p class="story-quote">
+                "From university shortlisting to finding an apartment, they
+                supported me through everything."
+              </p>
+              <div class="story-author">
+                <img
+                  src="https://randomuser.me/api/portraits/women/65.jpg"
+                  alt="Student"
+                />
+                <div>
+                  <h5 style="margin: 0; font-size: 1rem">Meera K.</h5>
+                  <span style="font-size: 0.85rem; color: #666">MSc, UK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <div class="section-header reveal">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container reveal">
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h4>When should I start the application process?</h4>
+              <i class="fas fa-chevron-down accordion-icon"></i>
+            </div>
+            <div class="accordion-body">
+              <p>
+                We recommend starting at least 12-15 months before your intended
+                intake. This gives you ample time for test prep, document
+                creation, and university selection.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h4>Do you offer guaranteed scholarships?</h4>
+              <i class="fas fa-chevron-down accordion-icon"></i>
+            </div>
+            <div class="accordion-body">
+              <p>
+                While no one can guarantee a scholarship, our experts help you
+                build a profile that maximizes your chances. We have helped
+                students secure over $5 Million in scholarships last year.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h4>What is the success rate of your visa applications?</h4>
+              <i class="fas fa-chevron-down accordion-icon"></i>
+            </div>
+            <div class="accordion-body">
+              <p>
+                We currently hold a 98% visa success rate for the USA and UK.
+                Our dedicated visa team conducts rigorous mock interviews to
+                ensure you are fully prepared.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h4>Can you help with low GPA or study gaps?</h4>
+              <i class="fas fa-chevron-down accordion-icon"></i>
+            </div>
+            <div class="accordion-body">
+              <p>
+                Absolutely. We specialize in profile building and can help frame
+                your SOPs and LORs to justify gaps or lower grades by
+                highlighting your other strengths and experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resource-section reveal">
+        <div class="container">
+          <div class="section-header">
+            <h2 style="color: white">Free Resources</h2>
+            <p style="color: rgba(255, 255, 255, 0.8)">
+              Download our expert guides to kickstart your preparation.
+            </p>
+          </div>
+          <div class="resource-grid">
+            <a
+              href="#"
+              class="resource-card"
+              style="text-decoration: none; color: inherit; display: block"
+            >
+              <i class="fas fa-file-pdf resource-icon"></i>
+              <h4>Study Abroad Checklist 2025</h4>
+              <p>A step-by-step timeline for your application journey.</p>
+            </a>
+            <a
+              href="#"
+              class="resource-card"
+              style="text-decoration: none; color: inherit; display: block"
+            >
+              <i class="fas fa-pen-fancy resource-icon"></i>
+              <h4>Winning SOP Samples</h4>
+              <p>Read essays that got students into Ivy Leagues.</p>
+            </a>
+            <a
+              href="#"
+              class="resource-card"
+              style="text-decoration: none; color: inherit; display: block"
+            >
+              <i class="fas fa-sack-dollar resource-icon"></i>
+              <h4>Scholarship Guide</h4>
+              <p>
+                List of top externally funded scholarships for Indian students.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section reveal">
+        <div class="container">
+          <h2>Start Your Global Journey Today</h2>
+          <p>
+            Book a free consultation with our expert counselors and take the
+            first step towards your dream university.
+          </p>
+          <button class="btn btn-black">Book Appointment</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer" id="contact">
+      <div class="footer-top-strip"></div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#" class="footer-logo-container">
+              <img
+                src="assets\mentor-logo.jpeg"
+                alt="Logo"
+                class="footer-logo-img"
+              />
+              <div class="footer-logo-text">
+                <span class="footer-main-text">MENTOR</span>
+                <span class="footer-sub-text">ACADEMY</span>
+              </div>
+            </a>
+            <p>
+              Empowering students to achieve their global education dreams. With
+              over 12 years of experience, we connect you to the best
+              universities worldwide.
+            </p>
+            <div class="footer-socials">
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-twitter"></i
+              ></a>
+              <a href="#" class="f-social-icon"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="blogs.html">Blogs</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Countries</h4>
+            <ul class="footer-links">
+              <li><a href="malaysia.html">Study in Malaysia</a></li>
+              <li><a href="singapore.html">Study in Singapore</a></li>
+              <li><a href="UK.html">Study in UK</a></li>
+              <li><a href="europe.html">Study in Europe</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Get in Touch</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Madhapur, 100 ft road, Hyderabad, Telangana, 500081</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 98765 43210</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <span>info@mentoracademy.edu</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          &copy; 2026 Mentor Academy Consultancy Services. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+    <script>
+      // 1. Mobile Menu Logic (from header code)
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+      });
+      closeBtn.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+      });
+
+      // 2. Mobile Dropdown Toggle (from header code)
+      const mDropdownTrigger = document.getElementById("mDropdownTrigger");
+      const mDropdownList = document.getElementById("mDropdownList");
+
+      if (mDropdownTrigger && mDropdownList) {
+        mDropdownTrigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          mDropdownList.classList.toggle("show");
+          mDropdownTrigger.classList.toggle("active");
+        });
+      }
+
+      // 3. Accordion Logic (Original)
+      const accordionItems = document.querySelectorAll(".accordion-item");
+      accordionItems.forEach((item) => {
+        const header = item.querySelector(".accordion-header");
+        const body = item.querySelector(".accordion-body");
+
+        header.addEventListener("click", () => {
+          const isActive = item.classList.contains("active");
+          accordionItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.classList.remove("active");
+              otherItem.querySelector(".accordion-body").style.maxHeight = null;
+            }
+          });
+          if (!isActive) {
+            item.classList.add("active");
+            body.style.maxHeight = body.scrollHeight + "px";
+          } else {
+            item.classList.remove("active");
+            body.style.maxHeight = null;
+          }
+        });
+      });
+
+      // 4. GSAP Animations (Original)
+      document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray(".reveal").forEach((element) => {
+          gsap.fromTo(
+            element,
+            { y: 50, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+      });
+
+      // 5. Booking Modal Logic
+      function initBookingModal() {
+        const modalHTML = `
+            <div id="bookingModal" class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close"><i class="fas fa-times"></i></button>
+                    <div class="modal-header">
+                        <h3 style="color:var(--header-blue)">Book Consultation</h3>
+                        <p style="color:var(--text-body)">Start your journey to global education today.</p>
+                    </div>
+                    <form class="booking-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.'); document.getElementById('bookingModal').classList.remove('active');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Interested In</label>
+                            <select>
+                                <option>Study in USA</option>
+                                <option>Study in UK</option>
+                                <option>Study in Europe</option>
+                                <option>General Consultation</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Request Appointment</button>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+        const modal = document.getElementById("bookingModal");
+        const closeBtnModal = modal.querySelector(".modal-close");
+
+        // Triggers
+        const triggers = [];
+        document.querySelectorAll("button, a.btn").forEach((btn) => {
+          const text = btn.innerText.toLowerCase();
+          if (
+            text.includes("book") ||
+            text.includes("appointment") ||
+            text.includes("start")
+          ) {
+            triggers.push(btn);
+          }
+        });
+
+        triggers.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            modal.classList.add("active");
+          });
+        });
+
+        closeBtnModal.addEventListener("click", () => {
+          modal.classList.remove("active");
+        });
+
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.remove("active");
+          }
+        });
+      }
+      initBookingModal();
+
+      // 6. Calculator Logic
+      window.calculateChance = function () {
+        const countryEl = document.getElementById("calcCountry");
+        const gpaEl = document.getElementById("calcGPA");
+        const budgetEl = document.getElementById("calcBudget");
+        const scoreEl = document.getElementById("admissionScore");
+
+        if (!countryEl || !gpaEl || !budgetEl || !scoreEl) return;
+
+        const countryWeight = parseInt(countryEl.value);
+        const gpa = parseInt(gpaEl.value);
+        const budgetWeight = parseInt(budgetEl.value);
+
+        let baseScore = (gpa / 100) * 50;
+        let score = baseScore + budgetWeight + countryWeight;
+        let finalPercentage = Math.min(Math.round((score / 75) * 100), 98);
+        if (finalPercentage < 40) finalPercentage = 40;
+
+        let start = 0;
+        const duration = 1000;
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = finalPercentage / steps;
+
+        if (window.calcTimer) clearInterval(window.calcTimer);
+
+        window.calcTimer = setInterval(() => {
+          start += increment;
+          if (start >= finalPercentage) {
+            start = finalPercentage;
+            clearInterval(window.calcTimer);
+          }
+          scoreEl.innerText = Math.round(start) + "%";
+          if (start > 75) scoreEl.style.color = "#10b981";
+          else if (start > 50) scoreEl.style.color = "#f59e0b";
+          else scoreEl.style.color = "#ef4444";
+        }, stepTime);
+      };
+    </script>
+  </body>
+</html>

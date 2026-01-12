@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Study in Singapore Overview - Mentor Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link rel="icon" type="image/x-icon" href="./assets/mentor-logo.jpeg">
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // Updated to Navy & Gold Theme
+            primary: "#d5a021", 
+            "accent-yellow": "#d5a021",
+            "background-light": "#f0f4f8",
+            "background-dark": "#0b2447", 
+            "navy-dark": "#0b2447",
+            "navy-light": "#19376d",
+            "sg-blue": "#0b2447" // Updated specifically for SG page ref
+          },
+          fontFamily: {
+            display: ["Outfit", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================
+       1. GLOBAL RESET & VARS
+       ========================================= */
+    :root {
+      /* Color Scheme */
+      --header-blue: #0b2447;
+      --header-orange: #d5a021;
+      
+      --primary: #19376d;
+      --primary-dark: #061a35;
+      --secondary: #a5d7e8;    
+      --accent: #d5a021;
+
+      --dark: #0f172a;
+      --text-body: #334155;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+
+      --container: 1280px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-color: var(--light-bg);
+    }
+
+    h1, h2, h3, h4, h5 { font-family: "Outfit", sans-serif; }
+
+    /* Scrollbar Hiding */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================
+       2. HEADER STYLES
+       ========================================= */
+    .site-header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: transparent;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-header {
+      background-color: var(--header-blue);
+      height: 80px;
+      position: relative;
+      display: flex;
+      order: 1;
+      z-index: 2;
+    }
+
+    .main-header-inner {
+      width: 100%;
+      margin: 0;
+      display: flex;
+      height: 100%;
+      padding: 0 24px 0 0;
+      justify-content: space-between;
+    }
+
+    /* Ticker */
+    .info-ticker {
+      background-color: var(--header-orange);
+      color: var(--dark);
+      font-size: 14px;
+      padding: 10px 0;
+      font-weight: 600;
+      overflow: hidden;
+      white-space: nowrap;
+      order: 2;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 50px;
+      width: max-content;
+      animation: tickerScroll 25s linear infinite;
+    }
+
+    .info-ticker:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-group { display: flex; align-items: center; gap: 30px; }
+    .ticker-item { display: flex; align-items: center; gap: 8px; }
+    .ticker-item i { font-size: 14px; opacity: 0.9; }
+
+    .ticker-socials {
+      display: flex;
+      gap: 15px;
+      margin-left: 20px;
+      padding-left: 20px;
+      border-left: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .ticker-socials a { color: var(--dark); transition: 0.3s; }
+    .ticker-socials a:hover { opacity: 0.7; }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Logo Area */
+    .logo-wrapper {
+      background: white;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-right: 60px;
+      padding-left: 24px;
+      position: relative;
+      z-index: 2;
+      clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+      width: 350px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 65px;
+      width: auto;
+      display: block;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .logo-text-group { display: flex; flex-direction: column; justify-content: center; }
+
+    .logo-main {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--header-blue);
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-sub {
+      font-family: "Outfit", sans-serif;
+      font-size: 14px;
+      color: var(--header-orange);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    /* Nav */
+    .nav-wrapper {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 30px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 100%;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+    /* Dropdown */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 240px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border-top: 3px solid var(--header-orange);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      display: block;
+      padding: 12px 20px;
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid #f1f5f9;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fff8f3;
+      color: var(--header-orange);
+      padding-left: 25px;
+    }
+
+    .hamburger {
+      display: none;
+      color: white;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 20px;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: white;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      transform: translateY(-100%);
+      transition: 0.5s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .mobile-menu.active { transform: translateY(0); }
+
+    .m-link {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+    }
+
+    .close-menu {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* Mobile Dropdown */
+    .m-dropdown-wrapper { text-align: center; width: 100%; max-width: 300px; }
+    .m-dropdown-trigger {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; cursor: pointer;
+    }
+    .m-dropdown-trigger i { font-size: 18px; transition: transform 0.3s ease; }
+    .m-dropdown-trigger.active i { transform: rotate(180deg); color: var(--header-orange); }
+    .m-dropdown-list {
+      display: none; flex-direction: column; gap: 15px; margin-top: 15px;
+      background: #f8fafc; border-radius: 12px; padding: 20px; width: 100%;
+      border: 1px solid #eee; animation: fadeIn 0.3s ease;
+    }
+    .m-dropdown-list.show { display: flex; }
+    .m-sub-link {
+      font-size: 16px; color: var(--text-body); font-weight: 500;
+      transition: 0.3s; text-decoration: none; display: block;
+    }
+    .m-sub-link:hover, .m-sub-link:active {
+      color: var(--header-orange); transform: translateX(5px);
+    }
+    @keyframes fadeIn {
+       from { opacity: 0; transform: translateY(-10px); }
+       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       3. FOOTER STYLES
+       ========================================= */
+    .main-footer {
+      position: relative;
+      background-color: var(--header-blue);
+      color: #e3f2fd;
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .footer-top-strip {
+      height: 6px;
+      background: var(--header-orange);
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-container {
+       max-width: var(--container);
+       margin: 0 auto;
+       padding: 80px 24px 30px 24px;
+       position: relative;
+       z-index: 2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-logo-container {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+      text-decoration: none;
+    }
+    .footer-logo-img { height: 60px; width: auto; border-radius: 12px; display: block; }
+    .footer-logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+    .footer-main-text {
+      font-family: "Outfit", sans-serif; font-weight: 800; font-size: 24px;
+      color: white; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .footer-sub-text {
+      font-family: "Outfit", sans-serif; font-size: 14px;
+      color: var(--header-orange); text-transform: uppercase;
+      font-weight: 700; letter-spacing: 1.5px; margin-top: 2px;
+    }
+
+    .footer-col p {
+      font-size: 15px; line-height: 1.6; opacity: 0.9;
+      margin-bottom: 25px; color: white;
+    }
+
+    .footer-socials { display: flex; gap: 15px; }
+    .f-social-icon {
+      width: 36px; height: 36px; background: rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; color: white; transition: 0.3s; text-decoration: none;
+    }
+    .f-social-icon:hover {
+      background: var(--header-orange); color: var(--dark); transform: translateY(-3px);
+    }
+
+    .footer-heading {
+      color: white; font-size: 18px; font-weight: 700; margin-bottom: 25px;
+      position: relative; padding-bottom: 10px;
+    }
+    .footer-heading::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 40px; height: 3px; background: var(--header-orange);
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a {
+      color: #e3f2fd; font-size: 15px; transition: 0.3s;
+      display: flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--header-orange); padding-left: 5px; }
+    .footer-links a::before {
+      content: "\f105"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+      font-size: 12px; color: var(--header-orange);
+    }
+
+    .contact-list { list-style: none; }
+    .contact-list li { display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start; }
+    .contact-list i { color: var(--header-orange); font-size: 18px; margin-top: 4px; }
+    .contact-list span { font-size: 15px; color: #e3f2fd; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 30px; text-align: center;
+      font-size: 14px; color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* =========================================
+       4. ANIMATIONS & CONTENT STYLES
+       ========================================= */
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    @keyframes scrollSG {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-320px * 7 - 2.5rem * 7)); }
+    }
+
+    .marquee-container-sg {
+      display: flex; width: max-content; animation: scrollSG 30s linear infinite;
+    }
+    .marquee-container-sg:hover { animation-play-state: paused; }
+
+    .number-glow-sg {
+      box-shadow: 0 0 15px rgba(213, 160, 33, 0.5); /* Gold Glow */
+      animation: pulseGlowSG 2s infinite;
+    }
+
+    @keyframes pulseGlowSG {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(213, 160, 33, 0.4); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(213, 160, 33, 0); }
+    }
+
+    .reveal-card, .milestone-card {
+      opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-card.reveal, .milestone-card.reveal { opacity: 1; transform: translateY(0); }
+
+    .course-card-sg {
+      position: relative; cursor: pointer;
+    }
+    .course-overlay-sg {
+      position: absolute; inset: 0; background: rgba(11, 36, 71, 0.9); /* Navy */
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;
+      opacity: 0; transition: all 0.4s ease; transform: translateY(100%); z-index: 20;
+    }
+    .course-card-sg:hover .course-overlay-sg,
+    .course-card-sg.active .course-overlay-sg {
+      opacity: 1; transform: translateY(0);
+    }
+
+    .flight-line-path-sg {
+      stroke-dasharray: 10; stroke-dashoffset: 1000;
+      stroke: #d5a021; /* Gold */
+      stroke-width: 2; transition: stroke-dashoffset 0.1s linear;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px); z-index: 2000; display: none;
+      align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { display: flex; opacity: 1; }
+    .modal-content {
+      background: white; width: 90%; max-width: 500px;
+      border-radius: 20px; overflow: hidden; transform: scale(0.9);
+      transition: transform 0.3s ease; position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .dark .modal-content { background: #1f2937; }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    .modal-header {
+      background: var(--header-blue); padding: 20px;
+      color: var(--header-orange); font-weight: bold;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-close {
+      cursor: pointer; font-size: 24px; line-height: 1; transition: transform 0.2s;
+    }
+    .modal-close:hover { transform: rotate(90deg); }
+    .modal-body { padding: 30px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #374151;
+    }
+    .dark .form-label { color: #d1d5db; }
+    .form-input {
+      width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb;
+      border-radius: 10px; background: transparent; outline: none;
+      transition: all 0.3s; font-size: 15px;
+    }
+    .dark .form-input { border-color: #374151; color: white; }
+    .form-input:focus {
+      border-color: var(--header-orange); box-shadow: 0 0 0 4px rgba(213, 160, 33, 0.1);
+    }
+    .submit-btn {
+      width: 100%; background: var(--header-blue); color: white;
+      padding: 14px; border-radius: 10px; font-weight: bold; font-size: 16px;
+      transition: all 0.3s; margin-top: 10px;
+    }
+    .submit-btn:hover {
+      background: var(--header-orange); color: var(--header-blue); transform: translateY(-2px);
+    }
+    .success-message {
+      display: none; text-align: center; padding: 20px;
+    }
+    .success-icon { font-size: 50px; color: #10b981; margin-bottom: 10px; }
+
+    /* =========================================
+       5. RESPONSIVE QUERIES
+       ========================================= */
+    @media (max-width: 992px) {
+      .logo-wrapper { width: 250px; padding-right: 40px; }
+      .nav-link { font-size: 13px; padding: 0 10px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 600px) {
+      .main-header { height: 60px; background: var(--white); }
+      .main-header-inner { padding: 0 15px 0 0; }
+      .logo-wrapper {
+        width: 100%; clip-path: none; background: transparent;
+        padding-right: 0; padding-left: 15px;
+      }
+      .logo-img { height: 45px; }
+      .logo-main { font-size: 20px; }
+      .logo-sub { font-size: 11px; }
+      .nav-wrapper { display: none; }
+      .hamburger { display: block; color: var(--header-blue); }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-col:nth-child(4) { display: none; }
+      .footer-col {
+        text-align: center; display: flex; flex-direction: column; align-items: center;
+      }
+      .footer-logo-container { justify-content: center; }
+      .footer-heading::after { left: 50%; transform: translateX(-50%); }
+      .footer-socials { justify-content: center; }
+      .footer-links a { justify-content: center; }
+      .info-ticker { display: block; padding: 8px 0; }
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#111118] dark:text-white transition-colors duration-200">
+  
+  <header class="site-header" id="mainHeader">
+    <div class="main-header">
+      <div class="main-header-inner">
+        <div class="logo-wrapper">
+          <a href="#" class="logo">
+            <img src="assets/mentor-logo.jpeg" alt="Logo" class="logo-img" />
+            <div class="logo-text-group">
+              <span class="logo-main">MENTOR</span>
+              <span class="logo-sub">ACADEMY</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="nav-wrapper">
+          <ul class="nav-menu">
+            <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Countries <i class="fa-solid fa-angle-down" style="margin-left:5px"></i></a>
+              <div class="dropdown-menu">
+                <a href="malaysia.html" class="dropdown-item">Study in Malaysia</a>
+                <a href="singapore.html" class="dropdown-item">Study in Singapore</a>
+                <a href="UK.html" class="dropdown-item">Study in UK</a>
+                 <a href="europe.html" class="dropdown-item">Study in Europe</a>
+                
+              </div>
+            </li>
+            <li class="nav-item"><a href="blogs.html" class="nav-link">Blogs</a></li>
+            <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <button class="hamburger" id="menuBtn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="info-ticker">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <div class="ticker-item"><i class="fa-solid fa-phone"></i><span>Call: +91 98765 43210</span></div>
+          <div class="ticker-item"><i class="fa-solid fa-mobile-screen"></i><span>Mobile: +91 99887 76655</span></div>
+          <div class="ticker-item"><i class="fa-solid fa-envelope"></i><span>Email: info@mentoracademy.edu</span></div>
+          <div class="ticker-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="ticker-group">
+          <div class="ticker-item"><i class="fa-solid fa-phone"></i><span>Call: +91 98765 43210</span></div>
+          <div class="ticker-item"><i class="fa-solid fa-mobile-screen"></i><span>Mobile: +91 99887 76655</span></div>
+          <div class="ticker-item"><i class="fa-solid fa-envelope"></i><span>Email: info@mentoracademy.edu</span></div>
+          <div class="ticker-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="close-menu" id="closeBtn">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+    <a href="index.html" class="m-link">Home</a>
+    <a href="about.html" class="m-link">About</a>
+    <a href="services.html" class="m-link">Services</a>
+
+    <div class="m-dropdown-wrapper">
+      <div class="m-link m-dropdown-trigger" id="mDropdownTrigger">
+        Countries <i class="fa-solid fa-angle-down"></i>
+      </div>
+      <div class="m-dropdown-list" id="mDropdownList">
+        <a href="malaysia.html" class="m-sub-link">Study in Malaysia</a>
+        <a href="singapore.html" class="m-sub-link">Study in Singapore</a>
+        <a href="UK.html" class="m-sub-link">Study in UK</a>
+        <a href="europe.html" class="m-sub-link">Study in Europe</a>
+      </div>
+    </div>
+
+    <a href="blogs.html" class="m-link">Blogs</a>
+    <a href="contact.html" class="m-link">Contact Us</a>
+  </div>
+
+  <div id="header-spacer"></div>
+
+  <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    
+    <div class="relative w-full h-[60vh] md:h-[80vh] overflow-hidden flex items-center group p-0 m-0">
+      <div class="absolute inset-0 bg-black/40 z-10 flex items-center justify-center">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-wider uppercase drop-shadow-lg text-center px-4 animate-[fadeIn_1s_ease-out]">
+            Study in Singapore
+        </h1>
+      </div>
+      <div class="absolute inset-0 bg-no-repeat bg-cover bg-center">
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+          <source src="./assets/singapore.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 relative -mt-12 z-20 w-full max-w-5xl">
+      <div
+        class="rounded-2xl shadow-xl py-6 px-4 lg:px-12 flex flex-wrap justify-between items-center text-center gap-6"
+        style="
+          background-color: var(--header-blue);
+          border: 1px solid var(--header-orange);
+        ">
+        <div class="flex-1 min-w-[120px]">
+          <h3 class="text-2xl md:text-3xl font-bold text-white">#1</h3>
+          <p class="text-xs md:text-sm text-white/80 font-medium">Education in Asia</p>
+        </div>
+        <div class="hidden md:block w-px h-10 bg-white/20"></div>
+        <div class="flex-1 min-w-[120px]">
+          <h3 class="text-2xl md:text-3xl font-bold text-white">Hub</h3>
+          <p class="text-xs md:text-sm text-white/80 font-medium">Global Finance</p>
+        </div>
+        <div class="hidden md:block w-px h-10 bg-white/20"></div>
+        <div class="flex-1 min-w-[120px]">
+          <h3 class="text-2xl md:text-3xl font-bold text-white">1-2 yrs</h3>
+          <p class="text-xs md:text-sm text-white/80 font-medium">Accelerated Degrees</p>
+        </div>
+        <div class="hidden md:block w-px h-10 bg-white/20"></div>
+        <div class="flex-1 min-w-[120px]">
+          <h3 class="text-2xl md:text-3xl font-bold text-white">95%</h3>
+          <p class="text-xs md:text-sm text-white/80 font-medium">Visa Success Rate</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 shadow-sm overflow-x-auto hide-scrollbar mt-12">
+      <div class="container mx-auto px-4">
+        <div class="flex whitespace-nowrap justify-start lg:justify-center gap-8 text-sm font-medium text-gray-600 dark:text-gray-400">
+          <a href="#why-sg" class="py-4 border-b-2 border-primary text-black dark:text-primary font-bold">Why Singapore</a>
+          <a href="#courses" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Courses</a>
+          <a href="#roadmap" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Roadmap</a>
+          <a href="#universities" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Universities</a>
+          <a href="#after-12th" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">After 12th</a>
+          <a href="#pathways" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Pathways</a>
+          <a href="#cost" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Cost</a>
+          <a href="#scholarships" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Scholarships</a>
+          <a href="#documents" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">Checklist</a>
+          <a href="#faq" class="py-4 border-b-2 border-transparent hover:text-primary transition-colors">FAQ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-20 lg:py-32 bg-gradient-to-b from-white to-gray-50 dark:from-background-dark dark:to-gray-900" id="why-sg">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white inline-block relative mb-10">
+            Why Study in <span class="relative">Singapore</span>
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="relative milestone-card">
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-black/10 rounded-2xl transform -rotate-2 scale-105 z-0"></div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqg0mfO7aS8lAsgrCiN0B3PYJVH8ahrLv5Mg&s" alt="Singapore Innovation" class="relative z-10 rounded-2xl shadow-2xl w-full h-[350px] lg:h-[500px] object-cover transition-transform duration-500 hover:scale-[1.02]" />
+            <div class="absolute bottom-10 -right-6 lg:-right-10 bg-white dark:bg-gray-800 p-4 rounded-xl shadow-lg z-20 hidden md:block border border-gray-100 dark:border-gray-700">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined">verified</span>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500">Global Ranking</p>
+                  <p class="font-bold text-gray-900 dark:text-white">World-Class Ed</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8 text-lg">
+              Singapore is a premier global education hub, home to universities that consistently rank among the
+              <span class="font-bold text-gray-900 dark:text-white">top 15 worldwide</span>. It offers a unique blend of
+              Eastern and Western culture, providing international students with a safe, English-speaking
+              gateway to Asian and global markets.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-x-6 gap-y-8">
+              <div class="flex items-start gap-4 milestone-card group/feat">
+                <div class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform">
+                  <span class="material-symbols-outlined">security</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors">Safest City</h4>
+                  <p class="text-sm text-gray-500 mt-1">Peace of mind for students.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 milestone-card group/feat" style="transition-delay: 100ms">
+                <div class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform">
+                  <span class="material-symbols-outlined">rocket_launch</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white group-hover/feat:text-accent-yellow transition-colors">Tech Leaders</h4>
+                  <p class="text-sm text-gray-500 mt-1">Hub for SCM and AI.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 milestone-card group/feat" style="transition-delay: 150ms">
+                <div class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform">
+                  <span class="material-symbols-outlined">language</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors">No Language Gap</h4>
+                  <p class="text-sm text-gray-500 mt-1">English is the main medium.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 milestone-card group/feat" style="transition-delay: 200ms">
+                <div class="w-12 h-12 shrink-0 bg-black dark:bg-yellow-900/10 rounded-lg flex items-center justify-center text-primary group-hover/feat:scale-110 transition-transform">
+                  <span class="material-symbols-outlined">finance</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white group-hover/feat:text-primary transition-colors">Finance Hub</h4>
+                  <p class="text-sm text-gray-500 mt-1">Access to global corporations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-32 bg-white dark:bg-background-dark" id="courses">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-4xl mx-auto mb-12">
+          <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-6">High-Demand Courses in Singapore</h2>
+          <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+            Singapore is Asia's strategic nerve center. Studying here places you at the intersection of global trade and innovation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="group relative overflow-hidden rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 milestone-card course-card-sg">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1470&auto=format&fit=crop" alt="Logistics & SCM" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
+            <div class="bg-white dark:bg-gray-800 p-3 text-center border-t border-gray-100 dark:border-gray-700 relative z-10">
+              <h3 class="font-bold text-gray-900 dark:text-white text-lg">Logistics & SCM</h3>
+            </div>
+            <div class="course-overlay-sg text-white">
+              <h4 class="text-primary font-bold mb-2">Logistics & SCM</h4>
+              <p class="text-xs leading-relaxed text-gray-300">Master global trade flows in the world's busiest transshipment hub.</p>
+            </div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 course-card-sg">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1470&auto=format&fit=crop" alt="Tourism & Hospitality" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
+            <div class="bg-white dark:bg-gray-800 p-3 text-center border-t border-gray-100 dark:border-gray-700 relative z-10">
+              <h3 class="font-bold text-gray-900 dark:text-white text-lg">Tourism & Hospitality</h3>
+            </div>
+            <div class="course-overlay-sg text-white">
+              <h4 class="text-primary font-bold mb-2">Tourism & Hospitality</h4>
+              <p class="text-xs leading-relaxed text-gray-300">World-class training in luxury management and global tourism.</p>
+            </div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 course-card-sg">
+            <img src="https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?q=80&w=1470&auto=format&fit=crop" alt="Banking & Finance" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
+            <div class="bg-white dark:bg-gray-800 p-3 text-center border-t border-gray-100 dark:border-gray-700 relative z-10">
+              <h3 class="font-bold text-gray-900 dark:text-white text-lg">Banking & Finance</h3>
+            </div>
+            <div class="course-overlay-sg text-white">
+              <h4 class="text-primary font-bold mb-2">Banking & Finance</h4>
+              <p class="text-xs leading-relaxed text-gray-300">Study at the heart of Asia's financial capital with global exposure.</p>
+            </div>
+          </div>
+
+          <div class="group relative overflow-hidden rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 course-card-sg">
+            <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1470&auto=format&fit=crop" alt="Cyber Security" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110" />
+            <div class="bg-white dark:bg-gray-800 p-3 text-center border-t border-gray-100 dark:border-gray-700 relative z-10">
+              <h3 class="font-bold text-gray-900 dark:text-white text-lg">Cyber Security</h3>
+            </div>
+            <div class="course-overlay-sg text-white">
+              <h4 class="text-primary font-bold mb-2">Cyber Security</h4>
+              <p class="text-xs leading-relaxed text-gray-300">Protect digital assets in an increasingly connected global economy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-24 bg-white dark:bg-gray-900 overflow-hidden" id="roadmap">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-extrabold text-[#1f2937] dark:text-white mb-4">The Merlion Way (Roadmap)</h2>
+        <div class="roadmap-path-container max-w-4xl mx-auto mt-20 relative">
+          <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2">
+            <svg width="2" height="100%">
+              <line x1="1" y1="0" x2="1" y2="100%" class="flight-line-path-sg" fill="none" />
+            </svg>
+            <div id="plane" class="absolute left-1/2 -translate-x-1/2 text-2xl" style="top: 0; opacity: 0">✈️</div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center justify-between mb-24 relative z-10">
+            <div class="md:w-[45%] milestone-card bg-white dark:bg-gray-700 p-5 rounded-2xl shadow-lg border-b-4 border-primary">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="material-symbols-outlined p-3 bg-black text-primary rounded-2xl">radar</span>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Profile Evaluation</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">We analyze your career goals to match you with top PEIs or Govt Universities in Singapore.</p>
+            </div>
+            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white text-2xl font-black number-glow-sg my-6 md:my-0 z-20 border-4 border-white dark:border-gray-800">1</div>
+            <div class="md:w-[45%] hidden md:block"><span class="text-black/10 dark:text-white/10 font-black text-6xl select-none">BOARD</span></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row-reverse items-center justify-between mb-24 relative z-10">
+            <div class="md:w-[45%] milestone-card bg-white dark:bg-gray-700 p-5 rounded-2xl shadow-lg border-b-4 border-accent-yellow">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="material-symbols-outlined p-3 bg-yellow-100 text-accent-yellow rounded-2xl">mail</span>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Admission & Offer</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Receive your offer letter and reserve your seat by paying the initial course fee/deposit.</p>
+            </div>
+            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-black text-2xl font-black number-glow-sg my-6 md:my-0 z-20 border-4 border-white dark:border-gray-800">2</div>
+            <div class="md:w-[45%] hidden md:block text-right"><span class="text-black/10 dark:text-white/10 font-black text-6xl select-none">OFFER</span></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row items-center justify-between mb-24 relative z-10">
+            <div class="md:w-[45%] milestone-card bg-white dark:bg-gray-700 p-5 rounded-2xl shadow-lg border-b-4 border-primary">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="material-symbols-outlined p-3 bg-black text-primary rounded-2xl">description</span>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">SOLAR Filing (IPA)</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">We file your Student Pass application on the ICA SOLAR system and secure your In-Principle Approval.</p>
+            </div>
+            <div class="w-16 h-16 bg-black text-primary rounded-full flex items-center justify-center text-2xl font-black number-glow-sg my-6 md:my-0 z-20 border-4 border-white dark:border-gray-800">3</div>
+            <div class="md:w-[45%] hidden md:block"><span class="text-black/10 dark:text-white/10 font-black text-6xl select-none">SOLAR</span></div>
+          </div>
+
+          <div class="flex flex-col md:flex-row relative z-10 items-center justify-center">
+            <div class="max-w-xl milestone-card bg-white dark:bg-gray-700 p-8 rounded-3xl shadow-lg border-b-4 border-primary text-center">
+              <div class="flex items-center justify-center gap-4 mb-4">
+                <span class="material-symbols-outlined p-3 bg-black text-primary rounded-2xl">flight_takeoff</span>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Arrival & STP</h3>
+              </div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Fly to Singapore, complete your medical, and collect your physical Student Pass (STP) card!</p>
+              <div class="w-16 h-16 bg-black rounded-full flex items-center justify-center text-primary text-2xl font-black number-glow-sg mx-auto mt-6 border-4 border-white dark:border-gray-800">4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-gray-900 overflow-hidden" id="universities">
+      <div class="container mx-auto px-4 mb-10 text-center">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">Top Singapore Universities</h2>
+      </div>
+      <div class="relative w-full overflow-hidden">
+        <div class="marquee-container-sg gap-10">
+          <div class="flex gap-10 shrink-0">
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">NUS Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Rank</p><p class="font-bold dark:text-white">#8</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Intake</p><p class="font-bold dark:text-white">Aug</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$30k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('NUS Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">NTU Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Rank</p><p class="font-bold dark:text-white">#15</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Intake</p><p class="font-bold dark:text-white">Aug</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$28k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('NTU Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://www.oom.com.sg/wp-content/uploads/2020/02/SIM-Global-Education-Appoints-OOm-for-the-3rd-Year-Running.jpg" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">SIM Global Education</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Degree</p><p class="font-bold dark:text-white">UK/AU</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Fast</p><p class="font-bold dark:text-white">2 yrs</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$18k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('SIM Global Education')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://yt3.googleusercontent.com/Gq0F3qFsnkCKmt9K8VubBX0ZECx4K_uO0adOZlh6RqNMF6-XpjmYw6mKkXB74QlywAzotUNOVg=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">JCU Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Uni</p><p class="font-bold dark:text-white">AU</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Campus</p><p class="font-bold dark:text-white">Full</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$25k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('JCU Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-10 shrink-0" aria-hidden="true">
+             <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">NUS Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Rank</p><p class="font-bold dark:text-white">#8</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Intake</p><p class="font-bold dark:text-white">Aug</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$30k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('NUS Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">NTU Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Rank</p><p class="font-bold dark:text-white">#15</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Intake</p><p class="font-bold dark:text-white">Aug</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$28k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('NTU Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://www.oom.com.sg/wp-content/uploads/2020/02/SIM-Global-Education-Appoints-OOm-for-the-3rd-Year-Running.jpg" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">SIM Global Education</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Degree</p><p class="font-bold dark:text-white">UK/AU</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Fast</p><p class="font-bold dark:text-white">2 yrs</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$18k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('SIM Global Education')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+            <div class="w-[320px] shrink-0 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+              <div class="relative h-48">
+                <img src="https://yt3.googleusercontent.com/Gq0F3qFsnkCKmt9K8VubBX0ZECx4K_uO0adOZlh6RqNMF6-XpjmYw6mKkXB74QlywAzotUNOVg=s900-c-k-c0x00ffffff-no-rj" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-end p-4">
+                  <h3 class="text-white font-bold text-lg uppercase tracking-wider">JCU Singapore</h3>
+                </div>
+              </div>
+              <div class="p-4 grid grid-cols-3 gap-2 text-center text-xs border-b border-gray-100 dark:border-gray-700">
+                <div><p class="text-gray-500">Uni</p><p class="font-bold dark:text-white">AU</p></div>
+                <div class="border-x dark:border-gray-600"><p class="text-gray-500">Campus</p><p class="font-bold dark:text-white">Full</p></div>
+                <div><p class="text-gray-500">Fees</p><p class="font-bold dark:text-white">S$25k+</p></div>
+              </div>
+              <div class="p-4 mt-auto">
+                <button onclick="openModal('JCU Singapore')" class="w-full bg-primary hover:bg-black hover:text-primary text-black font-bold py-2 rounded-lg transition-colors">Apply Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-gray-50 dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 font-display" id="after-12th">
+      <div class="container mx-auto px-4">
+        <div class="text-center max-w-5xl mx-auto">
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Study in Singapore for Indian Students After 12th</h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-justify mb-4">
+            Singapore offers a highly efficient and world-class pathway for Indian students seeking a global education immediately after Class 12. Unlike many 4-year degree structures, Singapore's Private Education Institutions (PEIs) and international branch campuses often follow an intensive, semester-based system that allows students to <strong>graduate with a full Bachelor’s degree in just 2 to 3 years</strong>.
+          </p>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-justify">
+            Parents appreciate Singapore for its proximity to India, safety, and culturally familiar environment. While tuition at top public universities (NUS/NTU) is highly competitive, the private education sector offers high-quality alternatives in partnership with top-tier universities from the UK, Australia, and the USA.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-20 bg-background-dark text-white relative overflow-hidden" id="pathways">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl lg:text-5xl font-black text-white mb-6">Global Degree Pathways <span class="text-primary">(3+0, 2+1)</span></h2>
+          <div class="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+          <div class="space-y-8">
+            <div>
+              <h3 class="text-2xl font-bold text-primary mb-4 flex items-center gap-3">
+                <span class="material-symbols-outlined">account_tree</span> What are These Pathways?
+              </h3>
+              <p class="text-gray-400 leading-relaxed">Singapore's unique education model allows students to earn degrees from top-tier universities in the UK, Australia, and Ireland without leaving Asia.</p>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-4 group">
+                <div class="w-10 h-10 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary transition-colors">
+                  <span class="material-symbols-outlined text-primary group-hover:text-black">sell</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-white uppercase text-sm tracking-widest mb-1">3+0 Option</h4>
+                  <p class="text-gray-400 text-sm">Complete a full UK/AU degree entirely in Singapore at much lower costs.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4 group">
+                <div class="w-10 h-10 shrink-0 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary transition-colors">
+                  <span class="material-symbols-outlined text-primary group-hover:text-black">flight_takeoff</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-white uppercase text-sm tracking-widest mb-1">2+1/1+2 Option</h4>
+                  <p class="text-gray-400 text-sm">Spend 1-2 years in Singapore and transfer to the home campus overseas.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10 relative group">
+            <div class="absolute -top-4 -right-4 w-20 h-20 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all"></div>
+            <h3 class="text-2xl font-bold text-primary mb-6">Why Choose Singapore Pathways?</h3>
+            <div class="grid gap-6">
+              <div class="bg-white/5 p-5 rounded-2xl hover:bg-white/10 transition-colors border border-white/5">
+                <p class="text-sm font-bold text-primary mb-2 uppercase tracking-tighter">Cost Effective</p>
+                <p class="text-xs text-gray-400">Save 40-50% on tuition and living costs compared to UK/AU/USA.</p>
+              </div>
+              <div class="bg-white/5 p-5 rounded-2xl hover:bg-white/10 transition-colors border border-white/5">
+                <p class="text-sm font-bold text-primary mb-2 uppercase tracking-tighter">Fast Track</p>
+                <p class="text-xs text-gray-400">Accelerated semester systems allow you to finish a 3-year degree in 2 years.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-gray-900" id="cost">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">Cost of Education in Singapore</h2>
+          <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Estimated annual investment for international students.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div class="milestone-card bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden border-t-4 border-primary hover:shadow-2xl transition-all duration-300">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Tuition">
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-4 mb-6 group/title">
+                <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary group-hover/title:rotate-12 group-hover/title:scale-110 transition-transform duration-300">
+                  <span class="material-symbols-outlined">payments</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Tuition Fees (Annual)</h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex justify-between items-center border-b border-gray-100 dark:border-gray-600 pb-3 group/item hover:pl-2 transition-all duration-300">
+                  <span class="text-gray-600 dark:text-gray-300 group-hover/item:text-primary transition-colors">Undergraduate</span>
+                  <span class="font-bold text-gray-900 dark:text-white group-hover/item:scale-105 transition-transform">S$18,000 - S$30,000</span>
+                </li>
+                <li class="flex justify-between items-center border-b border-gray-100 dark:border-gray-600 pb-3 group/item hover:pl-2 transition-all duration-300">
+                  <span class="text-gray-600 dark:text-gray-300 group-hover/item:text-primary transition-colors">Masters</span>
+                  <span class="font-bold text-gray-900 dark:text-white group-hover/item:scale-105 transition-transform">S$20,000 - S$45,000</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="milestone-card bg-white dark:bg-gray-700 rounded-xl shadow-lg overflow-hidden border-t-4 border-primary hover:shadow-2xl transition-all duration-300">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" alt="Living">
+            </div>
+            <div class="p-8">
+              <div class="flex items-center gap-4 mb-6 group/title">
+                <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center text-primary group-hover/title:rotate-12 group-hover/title:scale-110 transition-transform duration-300">
+                  <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Living Costs (Monthly)</h3>
+              </div>
+              <ul class="space-y-4">
+                <li class="flex justify-between items-center border-b border-gray-100 dark:border-gray-600 pb-3 group/item hover:pl-2 transition-all duration-300">
+                  <span class="text-gray-600 dark:text-gray-300 group-hover/item:text-primary transition-colors">Total Avg</span>
+                  <span class="font-bold text-gray-900 dark:text-white group-hover/item:scale-105 transition-transform">S$1,300 - S$2,300</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-gray-50 dark:bg-gray-800" id="scholarships">
+      <div class="container mx-auto px-4">
+        <div class="bg-gradient-to-r from-background-dark to-gray-900 rounded-2xl shadow-xl overflow-hidden text-white relative border border-primary/20">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" alt="Scholarship Background" class="absolute inset-0 w-full h-full object-cover opacity-20" />
+          <div class="grid md:grid-cols-2 gap-8 p-8 lg:p-12 items-center relative z-10">
+            <div>
+              <span class="bg-primary text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Grants & Merit Aid</span>
+              <h2 class="text-2xl md:text-3xl font-bold mb-4 text-primary">Scholarships in Singapore</h2>
+              <p class="text-gray-300 mb-6 leading-relaxed">Government grants (Tuition Grant Scheme) and university-specific merit scholarships are available for international students to help reduce costs.</p>
+              <button onclick="openEligibilityModal()" class="bg-primary text-black font-bold py-3 px-8 rounded-lg hover:bg-white transition-all">Check Eligibility</button>
+            </div>
+            <div class="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
+              <h3 class="font-bold text-lg mb-4 border-b border-white/10 pb-2">Funding Mix</h3>
+              <ul class="space-y-3 text-sm">
+                <li class="flex justify-between"><span>Tuition Grant</span><span class="font-bold text-primary">Subsidized Fees</span></li>
+                <li class="flex justify-between"><span>University Merit</span><span class="font-bold text-primary">Up to 100%</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 bg-white dark:bg-background-dark" id="documents">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Document Checklist</h2>
+          <p class="text-gray-600 dark:text-gray-400 mt-2">Essential documents required for Singapore admission.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          <div class="milestone-card">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 dark:text-white mb-6">
+              <span class="w-8 h-8 bg-black text-primary rounded-full flex items-center justify-center text-sm font-bold">1</span> Singapore Admission Docs
+            </h3>
+            <div class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-100 dark:border-gray-600 p-6">
+              <ul class="grid sm:grid-cols-2 gap-4">
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>Passport (Bio Data)</li>
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>Academic Transcripts</li>
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>CV / Resume</li>
+              </ul>
+            </div>
+          </div>
+          <div class="milestone-card">
+            <h3 class="flex items-center gap-3 text-xl font-bold text-gray-900 dark:text-white mb-6">
+              <span class="w-8 h-8 bg-black text-primary rounded-full flex items-center justify-center text-sm font-bold">2</span> Student's Pass Docs
+            </h3>
+            <div class="bg-white dark:bg-gray-700 rounded-xl shadow-sm border border-gray-100 dark:border-gray-600 p-6">
+              <ul class="grid sm:grid-cols-2 gap-4">
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>IPA Letter</li>
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>Financial Proof</li>
+                <li class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300"><span class="material-symbols-outlined text-primary text-lg">check_circle</span>Solar Forms (e16/V36)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-24 bg-gray-50 dark:bg-gray-800" id="faq">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+        </div>
+        <div class="space-y-4">
+          <details class="group bg-white dark:bg-gray-700 rounded-2xl p-6 border border-transparent hover:border-primary/30 transition-all duration-300">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white">Can I work part-time while studying?</h3>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+              International students in public universities can work up to 16 hours a week. However, students in Private Education Institutions (PEIs) are generally not allowed to work part-time.
+            </div>
+          </details>
+          <details class="group bg-white dark:bg-gray-700 rounded-2xl p-6 border border-transparent hover:border-primary/30 transition-all duration-300">
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <h3 class="text-lg font-bold text-gray-900 dark:text-white">What is the Solar system?</h3>
+              <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+              SOLAR (Student's Pass On-Line Application & Registration) is the official system used by the ICA to process all student pass applications in Singapore.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+  <footer class="main-footer" id="contact">
+    <div class="footer-top-strip"></div>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="footer-logo-container">
+            <img src="assets/mentor-logo.jpeg" alt="Logo" class="footer-logo-img" />
+            <div class="footer-logo-text">
+              <span class="footer-main-text">MENTOR</span>
+              <span class="footer-sub-text">ACADEMY</span>
+            </div>
+          </a>
+          <p>
+            Empowering students to achieve their global education dreams. With over 12 years of experience, we connect you to the best universities worldwide.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="f-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="f-social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="f-social-icon"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="f-social-icon"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Countries</h4>
+          <ul class="footer-links">
+            <li><a href="malaysia.html">Study in Malaysia</a></li>
+            <li><a href="singapore.html">Study in Singapore</a></li>
+            <li><a href="UK.html">Study in UK</a></li>
+            <li><a href="europe.html">Study in Europe</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Get in Touch</h4>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-location-dot"></i><span>Madhapur, 100 ft road, Hyderabad, Telangana, 500081</span></li>
+            <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
+            <li><i class="fa-solid fa-envelope"></i><span>info@mentoracademy.edu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Mentor Academy Consultancy Services. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modalTitle">University Application</span>
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="applicationForm" onsubmit="handleFormSubmit(event)">
+          <input type="hidden" id="selectedUniversity" name="university">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="Enter your phone number" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Selected University</label>
+            <input type="text" id="displayUniversity" class="form-input bg-gray-50 dark:bg-gray-800/50" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Interested Course</label>
+            <select class="form-input">
+              <option value="">Select a track</option>
+              <option value="logistics">Logistics & SCM</option>
+              <option value="hospitality">Tourism & Hospitality</option>
+              <option value="business">Banking & Finance</option>
+              <option value="cyber">Cyber Security</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">Apply Now</button>
+        </form>
+        <div id="successContent" class="success-message">
+          <div class="success-icon">✓</div>
+          <h3 class="text-xl font-bold mb-2 dark:text-white">Application Received!</h3>
+          <p class="text-gray-600 dark:text-gray-400">Our counselors will contact you shortly.</p>
+          <button onclick="closeModal()" class="submit-btn mt-6">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="eligibilityModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="text-xl">Eligibility Criteria</span>
+        <span class="modal-close" onclick="closeEligibilityModal()">&times;</span>
+      </div>
+      <div class="modal-body text-gray-800 dark:text-gray-200">
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Academic Consistency:</strong> Consistent high grades in previous education.</li>
+          <li><strong>Language Proficiency:</strong> High IELTS/TOEFL scores (typically 6.5+).</li>
+          <li><strong>Letter of Motivation:</strong> Strong statement of purpose outlining career goals.</li>
+          <li><strong>Tuition Grant Bond:</strong> Obligation to work in Singapore companies for 3 years (for Tuition Grant recipients).</li>
+        </ul>
+        <button onclick="closeEligibilityModal()" class="submit-btn mt-6">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Mobile Menu Logic
+    const menuBtn = document.getElementById("menuBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (menuBtn && closeBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+      });
+      closeBtn.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+      });
+    }
+
+    // 2. Mobile Dropdown Toggle
+    const mDropdownTrigger = document.getElementById("mDropdownTrigger");
+    const mDropdownList = document.getElementById("mDropdownList");
+
+    if (mDropdownTrigger && mDropdownList) {
+      mDropdownTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        mDropdownList.classList.toggle("show");
+        mDropdownTrigger.classList.toggle("active");
+      });
+    }
+
+    // 3. Existing Animations Script
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("reveal");
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document
+      .querySelectorAll(".reveal-card, .milestone-card")
+      .forEach((card) => observer.observe(card));
+
+    window.addEventListener("scroll", () => {
+      const roadmap = document.getElementById("roadmap");
+      const plane = document.getElementById("plane");
+      const path = document.querySelector(".flight-line-path-sg");
+      if (roadmap && plane && path) {
+        const rect = roadmap.getBoundingClientRect();
+        const progress = Math.max(
+          0,
+          Math.min(1, (window.innerHeight - rect.top) / rect.height)
+        );
+        path.style.strokeDashoffset = 1000 * (1 - progress);
+        plane.style.top = `${progress * 100}%`;
+        plane.style.opacity = progress > 0.05 && progress < 0.95 ? 1 : 0;
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 4. Dynamic Header Spacer Script (Fixes whitespace issue)
+    function adjustHeaderSpacer() {
+      const header = document.getElementById('mainHeader');
+      const spacer = document.getElementById('header-spacer');
+      if (header && spacer) {
+        spacer.style.height = header.offsetHeight + 'px';
+      }
+    }
+    window.addEventListener('load', adjustHeaderSpacer);
+    window.addEventListener('resize', adjustHeaderSpacer);
+
+    // 5. Apply Now Modal Logic
+    function openModal(univName) {
+      document.getElementById('applyModal').style.display = 'flex';
+      setTimeout(() => {
+        document.getElementById('applyModal').classList.add('active');
+      }, 10);
+      document.getElementById('selectedUniversity').value = univName;
+      document.getElementById('displayUniversity').value = univName;
+      document.getElementById('modalTitle').innerText = `Apply to ${univName}`;
+      document.getElementById('applicationForm').style.display = 'block';
+      document.getElementById('successContent').style.display = 'none';
+      document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeModal() {
+      document.getElementById('applyModal').classList.remove('active');
+      setTimeout(() => {
+        document.getElementById('applyModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }, 300);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('applicationForm').style.display = 'none';
+      document.getElementById('successContent').style.display = 'block';
+    }
+
+    window.onclick = function (event) {
+      const modal = document.getElementById('applyModal');
+      const eligibilityModal = document.getElementById('eligibilityModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+      if (event.target == eligibilityModal) {
+        closeEligibilityModal();
+      }
+    }
+
+    // Eligibility Modal Functions
+    function openEligibilityModal() {
+      const modal = document.getElementById("eligibilityModal");
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        modal.classList.add("active");
+      }, 10);
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEligibilityModal() {
+      const modal = document.getElementById("eligibilityModal");
+      modal.classList.remove("active");
+      setTimeout(() => {
+        modal.style.display = 'none';
+        document.body.style.overflow = "auto";
+      }, 300);
+    }
+
+    // 6. Course Card Click (Mobile)
+    document.querySelectorAll('.course-card-sg').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.course-card-sg').forEach(c => {
+          if (c !== card) c.classList.remove('active');
+        });
+        card.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
